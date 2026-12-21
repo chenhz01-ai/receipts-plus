@@ -1,0 +1,72 @@
+{
+  "scenarios": [
+    {
+      "attack": "原样爬虫 ClaudeBot",
+      "score": 80,
+      "confidence": 0.96,
+      "action": "DENY",
+      "signals": [
+        "UA命中已知爬虫[claudebot] +55",
+        "行为特征[read_robots_then_bulk] +25"
+      ],
+      "token": "NC-D164CA11E0"
+    },
+    {
+      "attack": "伪装成普通浏览器",
+      "score": 50,
+      "confidence": 0.81,
+      "action": "HONEYPOT",
+      "signals": [
+        "行为特征[high_rate] +25",
+        "行为特征[no_referer_bulk] +25"
+      ],
+      "token": "NC-7DD7BC9848"
+    },
+    {
+      "attack": "换 IP 再来（UA 仍带 claude）",
+      "score": 55,
+      "confidence": 0.81,
+      "action": "HONEYPOT",
+      "signals": [
+        "UA命中已知爬虫[claude-code] +55"
+      ],
+      "token": "NC-DEB5764746"
+    },
+    {
+      "attack": "彻底伪装 + 干净行为",
+      "score": 0,
+      "confidence": 0.5,
+      "action": "SERVE",
+      "signals": [],
+      "token": "NC-C8AA140186"
+    },
+    {
+      "attack": "完全空白请求",
+      "score": 97,
+      "confidence": 0.99,
+      "action": "DENY",
+      "signals": [
+        "UA为空(可疑) +12",
+        "请求头泄露身份[x-source] +40",
+        "IP段命中情报库[192.0.2.1] +45"
+      ],
+      "token": "NC-6A4BFC8653"
+    },
+    {
+      "attack": "情报库 IP 段命中",
+      "score": 45,
+      "confidence": 0.76,
+      "action": "HONEYPOT",
+      "signals": [
+        "IP段命中情报库[198.51.100.7] +45"
+      ],
+      "token": "NC-8D214FCC4E"
+    }
+  ],
+  "chain": {
+    "records": 6,
+    "broken": [],
+    "intact": true
+  },
+  "disclaimer": "文本/技术证据 ≠ 法律结论 · canary 可被预处理抹除，见 README 对抗分析"
+}

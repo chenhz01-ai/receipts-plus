@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    {
+      "attack": "原样泄露（未清洗）",
+      "verdict": "PRISTINE",
+      "recipient": "ClaudeBot/1.0",
+      "detail": "诱饵水印仍在（1/1），exact 命中签发记录。直接溯源至 ClaudeBot/1.0。"
+    },
+    {
+      "attack": "抹除全部零宽字符再泄露",
+      "verdict": "STRIPPED",
+      "recipient": "ClaudeBot/1.0",
+      "detail": "诱饵水印被全部抹除（0/1），但指纹仍命中签发记录 → 只有一种解释：有人拿到这份交付后刻意清洗过它。锁定接收方 = ClaudeBot/1.0，签发于 2026-12-21T05:56:12Z（证据链 seq=1）。**抹除动作本身成为证据。**"
+    },
+    {
+      "attack": "抹除零宽 + 改写一个字符串",
+      "verdict": "UNKNOWN",
+      "recipient": null,
+      "detail": "可见指纹与鲁棒指纹均未命中：文本与交付物无关，或已被深度改写/重编码到指纹失配。"
+    }
+  ],
+  "chain_records": 5,
+  "disclaimer": "清洗检测是文本层证据，非法律结论；改写/归一化可绕过精确匹配，见对抗分析"
+}
