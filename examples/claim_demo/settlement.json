@@ -1,0 +1,12 @@
+{
+  "protocol": "receipt-settle/1",
+  "settlement_id": "RCT-SET-7f6b11dae11e",
+  "invoice_id": "RCT-INV-eb7587e2c550",
+  "bundle_sha256": "eb7587e2c5503237ab4889e029679ed499f5ccb8e392bb5e30c54788d7bbb3a0",
+  "registry_root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e",
+  "payer": "Demo Closed Model (dry-run)",
+  "amount_usd": 800.0,
+  "license_terms": "非独占、不可转让的训练数据许可",
+  "settled_at": "2026-12-23T15:20:17+00:00",
+  "status": "CLEARED"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol": "receipt-board/1",
+  "title": "谁吃了开源 · 回执榜",
+  "as_of": "2027-02-21",
+  "admitted_count": 1,
+  "excluded_count": 0,
+  "admitted": [
+    {
+      "model": "SIMULATED-CLOSED-MODEL (dry-run, NOT a real probe)",
+      "registry_root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e",
+      "bundle_sha256": "eb7587e2c5503237ab4889e029679ed499f5ccb8e392bb5e30c54788d7bbb3a0",
+      "invoice_id": "RCT-INV-eb7587e2c550",
+      "confirmed_hits": 1,
+      "docs": [
+        "core.py"
+      ],
+      "evidence": "随榜附完整 bundle.json + invoice.json，可用 receipt_claim.verify_bundle 离线复算"
+    }
+  ],
+  "excluded": [],
+  "verify_instruction": "python -c \"import json,receipt_claim,collect; b=json.load(open('bundle.json')); print(receipt_claim.verify_bundle(b))\"",
+  "boundary": "命中 canary 只证明输出命中，不直接等于权重训练；榜单仅收录已过纠错窗口且无异议的已验证项。"
+}

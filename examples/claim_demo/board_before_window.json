@@ -1,0 +1,20 @@
+{
+  "protocol": "receipt-board/1",
+  "title": "谁吃了开源 · 回执榜",
+  "as_of": "2026-12-23",
+  "admitted_count": 0,
+  "excluded_count": 1,
+  "admitted": [],
+  "excluded": [
+    {
+      "model": "SIMULATED-CLOSED-MODEL (dry-run, NOT a real probe)",
+      "invoice_id": "RCT-INV-eb7587e2c550",
+      "reasons": [
+        "纠错窗口未满（2027-01-22 才到期）",
+        "升级阶段未达 BOARD（当前 NOTICE，须窗口满且无异议后推进）"
+      ]
+    }
+  ],
+  "verify_instruction": "python -c \"import json,receipt_claim,collect; b=json.load(open('bundle.json')); print(receipt_claim.verify_bundle(b))\"",
+  "boundary": "命中 canary 只证明输出命中，不直接等于权重训练；榜单仅收录已过纠错窗口且无异议的已验证项。"
+}

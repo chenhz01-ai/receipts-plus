@@ -2,6 +2,9 @@
 .erasure_chain.json
 .evidence_chain.json
 .issued_canaries.json
+registry.mmr.snap
+registry.records.json
+.pytest_tmp/
 __pycache__/
 *.pyc
 .DS_Store

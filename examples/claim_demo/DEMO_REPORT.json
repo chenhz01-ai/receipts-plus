@@ -1,0 +1,35 @@
+{
+  "protocol": "receipt-claim/1",
+  "registry_root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e",
+  "registered_docs": 3,
+  "probe_endpoint": {
+    "ready": false,
+    "model": null,
+    "reason": "未配置 RECEIPTS_PROBE_URL/KEY/MODEL → NOT_PROBED，不伪造输出"
+  },
+  "bundle_verify": {
+    "valid": true,
+    "reasons": [],
+    "confirmed": true,
+    "confirmed_hits": 1
+  },
+  "invoice_verify": {
+    "valid": true,
+    "reasons": [],
+    "expected_amount_usd": 800.0
+  },
+  "escalation_verify": {
+    "valid": true,
+    "reasons": []
+  },
+  "settlement_verify": {
+    "valid": true,
+    "reasons": []
+  },
+  "board_before_window_admitted": 0,
+  "board_after_window_admitted": 1,
+  "quote_usd": 800.0,
+  "author_share_usd": 560.0,
+  "clearing_usd": 240.0,
+  "simulated": true
+}

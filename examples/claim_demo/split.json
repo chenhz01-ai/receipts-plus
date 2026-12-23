@@ -1,0 +1,12 @@
+{
+  "settlement_id": "RCT-SET-7f6b11dae11e",
+  "gross_usd": 800.0,
+  "author_share": 0.7,
+  "author_total_usd": 560.0,
+  "clearing_usd": 240.0,
+  "authors": [
+    "registered-authors"
+  ],
+  "per_author_usd": 560.0,
+  "formula": "author_total = gross * share; clearing = gross - author_total"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": "receipt-collect/1",
+  "invoice_id": "RCT-INV-eb7587e2c550",
+  "bundle_sha256": "eb7587e2c5503237ab4889e029679ed499f5ccb8e392bb5e30c54788d7bbb3a0",
+  "stage": "NOTICE",
+  "history": [
+    {
+      "stage": "NOTICE",
+      "at": "2026-12-23T15:20:17+00:00",
+      "evidence_hash": "eb7587e2c5503237ab4889e029679ed499f5ccb8e392bb5e30c54788d7bbb3a0",
+      "note": "已发协商函，等待纠错窗口"
+    }
+  ],
+  "objection": false,
+  "resolved": false
+}

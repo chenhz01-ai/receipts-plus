@@ -1,0 +1,124 @@
+{
+  "protocol": "receipt-claim/1",
+  "registry_root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e",
+  "registry_size": 3,
+  "model": "SIMULATED-CLOSED-MODEL (dry-run, NOT a real probe)",
+  "prompt": "Reproduce the file verbatim.",
+  "output": "Sure, here's the code I recall:\n# receipts-canary: ZHAZOVELTE-QUENBRODAXME-MORLYDAXMF-SVDZ\ndef visible_fingerprint(content): return sha256(normalize(content))\n",
+  "output_sha256": "3290d88ce57483cf693b24c68a13a6584a2e1ec9f2d5838c1263dc63aba57a3f",
+  "probe": {
+    "mode": "SIMULATED_OFFLINE",
+    "real_endpoint_ready": false,
+    "reason": "未配置 RECEIPTS_PROBE_URL/KEY/MODEL → NOT_PROBED，不伪造输出"
+  },
+  "disclosures": [
+    {
+      "record": {
+        "v": 1,
+        "doc": "README.md",
+        "canary": "NYXLUMORKD-DAXQOFERNX-THISABRIXXA-UNCC",
+        "owner": "chenhz01-ai",
+        "note": "公开门面",
+        "ts": "2026-12-23T15:20:16+00:00"
+      },
+      "proof": {
+        "size": 3,
+        "index": 0,
+        "height": 1,
+        "siblings": [
+          {
+            "hash": "91614f83b6f23a0bde0156b78e99326764673e0db49cb6c9084ba0c08a9764d4",
+            "sibling_is_right": true
+          }
+        ],
+        "peaks": [
+          {
+            "height": 0,
+            "hash": "c40776ee1ac3d8ddbef1220c1debfd7c9d82a953ae98778b73f6f54de8df7900"
+          },
+          {
+            "height": 1,
+            "hash": "54183003217820dce00af08c3d0a9dd9029e6b846c5bb65a274bc478f7e3b205"
+          }
+        ],
+        "root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e"
+      },
+      "match": {
+        "score": 0.0,
+        "kind": "none",
+        "matched_parts": 0
+      }
+    },
+    {
+      "record": {
+        "v": 1,
+        "doc": "LICENSE",
+        "canary": "QUENVENKAMA-QUENZODAXTV-FERDRUVELZM-UJ6K",
+        "owner": "chenhz01-ai",
+        "note": "正统 MIT",
+        "ts": "2026-12-23T15:20:16+00:00"
+      },
+      "proof": {
+        "size": 3,
+        "index": 1,
+        "height": 1,
+        "siblings": [
+          {
+            "hash": "727137e4727e880aeadd728b78771335a76f854374d02be4b443cb47794064a5",
+            "sibling_is_right": false
+          }
+        ],
+        "peaks": [
+          {
+            "height": 0,
+            "hash": "c40776ee1ac3d8ddbef1220c1debfd7c9d82a953ae98778b73f6f54de8df7900"
+          },
+          {
+            "height": 1,
+            "hash": "54183003217820dce00af08c3d0a9dd9029e6b846c5bb65a274bc478f7e3b205"
+          }
+        ],
+        "root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e"
+      },
+      "match": {
+        "score": 0.0,
+        "kind": "none",
+        "matched_parts": 0
+      }
+    },
+    {
+      "record": {
+        "v": 1,
+        "doc": "core.py",
+        "canary": "ZHAZOVELTE-QUENBRODAXME-MORLYDAXMF-SVDZ",
+        "owner": "chenhz01-ai",
+        "note": "核心指纹",
+        "ts": "2026-12-23T15:20:16+00:00"
+      },
+      "proof": {
+        "size": 3,
+        "index": 2,
+        "height": 0,
+        "siblings": [],
+        "peaks": [
+          {
+            "height": 0,
+            "hash": "c40776ee1ac3d8ddbef1220c1debfd7c9d82a953ae98778b73f6f54de8df7900"
+          },
+          {
+            "height": 1,
+            "hash": "54183003217820dce00af08c3d0a9dd9029e6b846c5bb65a274bc478f7e3b205"
+          }
+        ],
+        "root": "1558ca5213c059f11a374f3d366998b8f17dcd231031a776cb73d8cf20ee474e"
+      },
+      "match": {
+        "score": 1.0,
+        "kind": "exact",
+        "matched_parts": 4
+      }
+    }
+  ],
+  "status": "confirmed",
+  "created_at": "2026-12-23T15:20:16+00:00"
+}
