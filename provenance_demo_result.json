@@ -1,0 +1,102 @@
+{
+  "protocol": "RCPT-PROV/1.1",
+  "laundering": {
+    "registry_root": "6f408fe5d2920e306f850f57921005cf7e264d3552956d7dc32dda54eafa5893",
+    "func_count": 2,
+    "negative_unrelated_status": "NO_MATCH",
+    "negative_best_similarity": 0.063,
+    "rows": [
+      {
+        "transform": "identical",
+        "file_sha_hit": true,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "rename_vars",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "add_comments",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "reorder_defs",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "add_deadcode",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "combo_all",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      },
+      {
+        "transform": "steal_single_func",
+        "file_sha_hit": false,
+        "skeleton_status": "MATCH",
+        "skeleton_similarity": 1.0,
+        "skeleton_hit": true
+      }
+    ]
+  },
+  "runtime": {
+    "authorized_state": "AUTHORIZED",
+    "unlicensed_state": "UNLICENSED_RUN",
+    "verify_good": true,
+    "verify_tampered": false,
+    "ledger_accept": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "stats": {
+      "H_confirmed_runs": 2,
+      "D_unique_programs": 1,
+      "D_unique_env": 1
+    },
+    "quote": {
+      "protocol": "RCPT-PROV/1.1",
+      "formula": "base + per_run*H + per_env*(D_env-1), capped",
+      "params": {
+        "base_fee": 50.0,
+        "per_run": 2.0,
+        "per_env": 25.0,
+        "cap_usd": 5000.0
+      },
+      "counts": {
+        "H_confirmed_runs": 2,
+        "D_unique_programs": 1,
+        "D_unique_env": 1
+      },
+      "raw_usd": 54.0,
+      "amount_usd": 54.0,
+      "anchored_root": "6f408fe5d2920e306f850f57921005cf7e264d3552956d7dc32dda54eafa5893"
+    },
+    "letter_head": [
+      "致：Example Corp",
+      "发函方：chenhz01-ai（程序权利人或授权代理）",
+      "主题：程序骨架与运行回执的许可协商（RCPT-PROV/1.1）",
+      "",
+      "我们登记了程序结构承诺根 6f408fe5d2920e30…，并留存 2 条可离线复算的运行回执（涉及 1 类运行环境）。"
+    ]
+  }
+}

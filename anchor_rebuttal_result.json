@@ -1,0 +1,127 @@
+{
+  "protocol": "RCPT-PROV/2.0-ANCHOR-EXPERIMENT",
+  "generated_at": "2026-12-24T08:08:26.184217+00:00",
+  "anchor_py_sha256": "a3d771034e371b6fb1f79542e9ba420135c39417caddea8abbd1413865b1b576",
+  "provenance_py_sha256": "56b64b22e951caf69b45c5f51ff83f31e23a4ebf2c71bcfd1172920f4e63f7b9",
+  "program_root": "386fe0aaa4cb077accf4bb399a318ad6c936fb09d1b0f5869e13d5d36d7016db",
+  "q1_zero_intrusion_degradation": {
+    "L0": {
+      "name": "local-hmac",
+      "clauses": {
+        "no_open": true,
+        "no_socket": true,
+        "no_subprocess_exec": true,
+        "no_pii": true
+      },
+      "kept": 4,
+      "total": 4,
+      "events": []
+    },
+    "L1_attest": {
+      "name": "build-bundle-only (offline)",
+      "clauses": {
+        "no_open": true,
+        "no_socket": true,
+        "no_subprocess_exec": true,
+        "no_pii": true
+      },
+      "kept": 4,
+      "total": 4,
+      "events": []
+    },
+    "L1_submit": {
+      "name": "submit-to-mirrors",
+      "clauses": {
+        "no_open": false,
+        "no_socket": true,
+        "no_subprocess_exec": true,
+        "no_pii": true
+      },
+      "kept": 3,
+      "total": 4,
+      "events": [
+        "open"
+      ]
+    },
+    "L2_attest": {
+      "name": "tee-remote-attest (simulated)",
+      "clauses": {
+        "no_open": false,
+        "no_socket": true,
+        "no_subprocess_exec": true,
+        "no_pii": true
+      },
+      "kept": 3,
+      "total": 4,
+      "events": [
+        "open"
+      ]
+    },
+    "theorem": "信任根在 OS 之外 ⇒ Python 进程必经内核 syscall 才能触达 ⇒ audit >=1 个 open/socket 事件；实测 L0 保 4/4、L2 保 3/4，丢的正是 no_open 这一条，换取「信任根出 OS」。互斥是定义，不是缺陷。",
+    "verdict": "MEASURED_TRADEOFF（零侵入 4/4 → L2 3/4；no_open 必然破）"
+  },
+  "q2_who_decides_order": {
+    "question": "连外部日志运营方都能被买通时，靠什么定先后",
+    "N_independent_mirrors": 5,
+    "time_unidirectionality": "HashChain: node_i=SHA256(NODE\\0||prev||payload||seq)，改历史节点后续全失效",
+    "cases": {
+      "A_fair_ai_only_ai_bought": {
+        "independent_mirrors": 0,
+        "ai_compromised": true,
+        "forgery_accepted": true,
+        "verdict": "FORGERY_UNREFUTABLE（把 AI 当信任根：买通 AI 即定「先后」）"
+      },
+      "B1_mirrors_plus_ai_ai_bought": {
+        "bought_ai": true,
+        "bought_mirrors": 0,
+        "honest_mirrors": 5,
+        "ai_claim": "FAKE_IS_EARLIER",
+        "ai_backed_by_chain": false,
+        "chain_intact": true,
+        "forged_found_in_honest": [],
+        "refutable_by_public_recompute": true,
+        "verdict": "REFUTED（AI 被买通，但 5 份链无一含伪造摘要，任一可离线证伪）"
+      },
+      "B2_mirrors_plus_ai_buy_2_of_5": {
+        "bought_ai": true,
+        "bought_mirrors": 2,
+        "honest_mirrors": 3,
+        "ai_claim": "FAKE_IS_EARLIER",
+        "ai_backed_by_chain": false,
+        "chain_intact": true,
+        "forged_found_in_honest": [],
+        "refutable_by_public_recompute": true,
+        "verdict": "REFUTED（剩余 3 份诚实链仍定真实先后）"
+      },
+      "B3_mirrors_plus_ai_buy_4_of_5": {
+        "bought_ai": true,
+        "bought_mirrors": 4,
+        "honest_mirrors": 1,
+        "ai_claim": "FAKE_IS_EARLIER",
+        "ai_backed_by_chain": false,
+        "chain_intact": true,
+        "forged_found_in_honest": [],
+        "refutable_by_public_recompute": true,
+        "verdict": "REFUTED（只要 1 份诚实链 + 单向性即可证伪）"
+      },
+      "B4_all_mirrors_bought": {
+        "bought_ai": true,
+        "bought_mirrors": 5,
+        "honest_mirrors": 0,
+        "ai_claim": "FAKE_IS_EARLIER",
+        "ai_backed_by_chain": false,
+        "chain_intact": true,
+        "forged_found_in_honest": [],
+        "refutable_by_public_recompute": false,
+        "verdict": "INDEFENSIBLE（全部 N 主体同时被买通才破；成本随 N 指数上升）"
+      }
+    },
+    "conclusion": "AI 不是信任根（它是可被其宿主/权重/API 控制的计算过程）；定先后的地基是「多方独立镜像 + 时间单向性 + 公开可复算」。AI 的正确位置是被这套地基同样约束的核对/翻译节点——其输出也锚进链、也可被众人离线复算，才『信服众人』，且信服的原因是机制不依赖任何单一主体诚实。",
+    "verdict": "AI_DEMOTED_TO_VERIFIABLE_NODE（信服众人靠机制，不靠 AI 诚实）"
+  },
+  "q3_backward_compat": {
+    "pytest_tail": "54 passed in 2.75s",
+    "returncode": 0,
+    "verdict": "COMPATIBLE（旧内核 42 项全绿，零侵入 4/4 未破坏）"
+  }
+}

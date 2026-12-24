@@ -1,0 +1,195 @@
+{
+  "protocol": "RCPT-PROV/2.1-FAULTDOMAIN",
+  "generated_at": "2026-12-24T08:08:30.480286+00:00",
+  "fault_domain_py_sha256": "12720c7d26dd12cd762ad8fd1943b566fcf15e5f5970ba305db485bd8f6c9f0a",
+  "q1_min_two_threshold": {
+    "N_1": {
+      "n_nominal": 1,
+      "effective_independence": 1,
+      "minimum_required": 2,
+      "effective": false,
+      "independent_names": [
+        "w0"
+      ],
+      "verdict": "INDEPENDENCE_INACTIVE（<2，无对比对象，独立性不生效）"
+    },
+    "N_2_shared": {
+      "n_nominal": 2,
+      "effective_independence": 1,
+      "minimum_required": 2,
+      "effective": false,
+      "independent_names": [
+        "w0"
+      ],
+      "verdict": "INDEPENDENCE_INACTIVE（<2，无对比对象，独立性不生效）"
+    },
+    "N_2_independent": {
+      "n_nominal": 2,
+      "effective_independence": 2,
+      "minimum_required": 2,
+      "effective": true,
+      "independent_names": [
+        "w0",
+        "w1"
+      ],
+      "verdict": "INDEPENDENCE_ACTIVE"
+    },
+    "verdict": "MIN_TWO_AND_DISJOINT（>=2 且不共享故障域，独立性才生效）"
+  },
+  "q2_ablation": {
+    "cases": {
+      "all_share_cloud": {
+        "n_nominal": 5,
+        "effective_independence": 1,
+        "independence_active": false,
+        "min_domains_to_own_all": 1,
+        "min_hitting_set": [
+          "cloud:SAME_CLOUD"
+        ],
+        "single_domain_worst": "cloud:SAME_CLOUD",
+        "honest_after_worst_single_domain": 0,
+        "distinct_fault_domains": 16
+      },
+      "all_share_ca": {
+        "n_nominal": 5,
+        "effective_independence": 1,
+        "independence_active": false,
+        "min_domains_to_own_all": 1,
+        "min_hitting_set": [
+          "ca:SAME_CA"
+        ],
+        "single_domain_worst": "ca:SAME_CA",
+        "honest_after_worst_single_domain": 0,
+        "distinct_fault_domains": 16
+      },
+      "all_share_jurisdiction": {
+        "n_nominal": 5,
+        "effective_independence": 1,
+        "independence_active": false,
+        "min_domains_to_own_all": 1,
+        "min_hitting_set": [
+          "jurisdiction:SAME_LAW"
+        ],
+        "single_domain_worst": "jurisdiction:SAME_LAW",
+        "honest_after_worst_single_domain": 0,
+        "distinct_fault_domains": 16
+      },
+      "all_share_operator": {
+        "n_nominal": 5,
+        "effective_independence": 1,
+        "independence_active": false,
+        "min_domains_to_own_all": 1,
+        "min_hitting_set": [
+          "operator:SAME_OP"
+        ],
+        "single_domain_worst": "operator:SAME_OP",
+        "honest_after_worst_single_domain": 0,
+        "distinct_fault_domains": 16
+      },
+      "three_share_cloud_two_free": {
+        "n_nominal": 5,
+        "effective_independence": 3,
+        "independence_active": true,
+        "min_domains_to_own_all": 3,
+        "min_hitting_set": [
+          "ca:a3",
+          "ca:a4",
+          "cloud:SAME_CLOUD"
+        ],
+        "single_domain_worst": "cloud:SAME_CLOUD",
+        "honest_after_worst_single_domain": 2,
+        "distinct_fault_domains": 18
+      },
+      "fully_independent": {
+        "n_nominal": 5,
+        "effective_independence": 5,
+        "independence_active": true,
+        "min_domains_to_own_all": 5,
+        "min_hitting_set": [
+          "ca:a0",
+          "ca:a1",
+          "ca:a2",
+          "ca:a3",
+          "ca:a4"
+        ],
+        "single_domain_worst": "operator:o1",
+        "honest_after_worst_single_domain": 4,
+        "distinct_fault_domains": 20
+      }
+    },
+    "weakest_case": "all_share_cloud",
+    "strongest_case": "fully_independent",
+    "excluded_causes": [
+      "all_share_cloud",
+      "all_share_ca",
+      "all_share_jurisdiction",
+      "all_share_operator"
+    ],
+    "verdict": "ABLATION_DONE（共因变量已逐组对照排除）"
+  },
+  "q3_sampling": {
+    "alpha": 0.05,
+    "table": [
+      {
+        "p_compromise_per_domain": 0.1,
+        "alpha": 0.05,
+        "required_effective_independent_domains": 2,
+        "min_nominal_mirrors_if_all_independent": 2,
+        "note": "若名义 N 个镜像共享故障域，增加 N 不增加 M，风险不下降"
+      },
+      {
+        "p_compromise_per_domain": 0.2,
+        "alpha": 0.05,
+        "required_effective_independent_domains": 2,
+        "min_nominal_mirrors_if_all_independent": 2,
+        "note": "若名义 N 个镜像共享故障域，增加 N 不增加 M，风险不下降"
+      },
+      {
+        "p_compromise_per_domain": 0.3,
+        "alpha": 0.05,
+        "required_effective_independent_domains": 3,
+        "min_nominal_mirrors_if_all_independent": 3,
+        "note": "若名义 N 个镜像共享故障域，增加 N 不增加 M，风险不下降"
+      },
+      {
+        "p_compromise_per_domain": 0.5,
+        "alpha": 0.05,
+        "required_effective_independent_domains": 5,
+        "min_nominal_mirrors_if_all_independent": 5,
+        "note": "若名义 N 个镜像共享故障域，增加 N 不增加 M，风险不下降"
+      },
+      {
+        "p_compromise_per_domain": 0.7,
+        "alpha": 0.05,
+        "required_effective_independent_domains": 9,
+        "min_nominal_mirrors_if_all_independent": 9,
+        "note": "若名义 N 个镜像共享故障域，增加 N 不增加 M，风险不下降"
+      }
+    ],
+    "verdict": "MORE_SUSPICION_MORE_SAMPLES（M=ceil(ln(alpha)/ln(p))，且只对有效独立域有效）"
+  },
+  "q4_chain_refutation_after_cause_buyout": {
+    "bought_cause": "cloud:SAME_CLOUD",
+    "nominal_N": 5,
+    "effective_independence": 3,
+    "captured_mirrors": [
+      "w0",
+      "w1",
+      "w2"
+    ],
+    "honest_mirrors": [
+      "w3",
+      "w4"
+    ],
+    "honest_chains_intact": true,
+    "honest_chains_have_true": true,
+    "honest_chains_without_fake": true,
+    "refutable_by_public_recompute": true,
+    "verdict": "REFUTED（共因买通 3/5，剩 2 诚实链仍证伪；且 2 恰达 >=2 门槛）"
+  },
+  "q5_backward_compat": {
+    "pytest_tail": "54 passed in 2.87s",
+    "returncode": 0,
+    "verdict": "COMPATIBLE"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "protocol": "RCPT-PROV/1.1",
+  "generated_at": "2026-12-24T08:08:22.714982+00:00",
+  "provenance_py_sha256": "56b64b22e951caf69b45c5f51ff83f31e23a4ebf2c71bcfd1172920f4e63f7b9",
+  "q1_function_level_negative": {
+    "question": "函数级粒度下降是否引入新误报",
+    "enrolled_functions": 2,
+    "negative_functions": 113,
+    "exact_jaccard_pairs": 226,
+    "max_similarity": 0.1353,
+    "max_pair": "fault_domain.py:sampling_table vs kernel.stabilize",
+    "false_positives_at_0_60": 0,
+    "threshold": 0.6,
+    "verdict": "REFUTED_CONCERN（函数级 0 误报，比文件级 0.2812 更低）"
+  },
+  "q1b_self_falsification_and_fix": {
+    "question": "主动找能推翻自己的反例",
+    "minimal_skeleton_minhash": 0.6094,
+    "minimal_skeleton_exact": 0.5676,
+    "minhash_false_positive_at_0_60": true,
+    "exact_avoids_false_positive": true,
+    "min_shingles": 40,
+    "actual_shingles": 29,
+    "short_function_refused_to_enroll": true,
+    "short_function_match_status": "NO_MATCH",
+    "root_cause": "短骨架 MinHash 估计方差大；精确 Jaccard + 信息量门槛消除",
+    "verdict": "SELF_FALSIFIED_AND_FIXED（v1.1 已改精确判决 + MIN_SHINGLES 门槛）"
+  },
+  "q2_dynamic_audit": {
+    "question": "零侵入能否动态验证（非静态扫描）",
+    "audit_events_in_window": 0,
+    "distinct_kinds": [],
+    "forbidden_events": [],
+    "verify_valid": true,
+    "verdict": "PROVED_DYNAMICALLY（0 个文件/网络/子进程/exec 事件）"
+  },
+  "q2_bypass_matrix": {
+    "question": "完全控制环境时的绕过路径",
+    "A_clock_rollback_refuted": true,
+    "B_forged_tag_without_secret_refuted": true,
+    "C_source_tamper_changes_root": true,
+    "C2_cross_program_impersonation_refuted": true,
+    "D_full_control_read_secret_bypass": true,
+    "E_full_control_monkeypatch_env_bypass": true,
+    "defensible": [
+      "A",
+      "B",
+      "C",
+      "C2"
+    ],
+    "indefensible_honest": [
+      "D",
+      "E"
+    ],
+    "verdict": "HONEST_SPLIT（可防全拒；完全控环境读密钥不可防，已如实披露）"
+  },
+  "q3_tests_raw": {
+    "question": "38 项测试是否真实、新增覆盖什么",
+    "pytest_tail": "54 passed in 2.10s",
+    "returncode": 0,
+    "new_provenance_tests": [
+      "test_skeleton_resists_all_laundering_while_file_sha_fails",
+      "test_steal_single_core_function_matches",
+      "test_unrelated_real_sources_do_not_match",
+      "test_skeleton_not_trivially_always_true",
+      "test_function_leaf_mmr_proof_and_tamper",
+      "test_authorized_silent_unlicensed_receipt",
+      "test_receipt_tamper_and_wrong_secret_rejected",
+      "test_ledger_only_accepts_verified_unlicensed_unique",
+      "test_quote_reproducible_capped_and_letter_guardrail",
+      "test_module_has_no_exfiltration_or_pii_primitives",
+      "test_exact_jaccard_avoids_minhash_false_positive",
+      "test_min_shingles_information_gate",
+      "test_cross_program_impersonation_refuted",
+      "test_dynamic_audit_zero_side_effect_events"
+    ],
+    "verdict": "REPRODUCED（现场跑 pytest，非截图自述）"
+  }
+}

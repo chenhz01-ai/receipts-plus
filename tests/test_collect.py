@@ -42,7 +42,8 @@ def test_outreach_letter_contains_quote_and_no_threat():
                                      claimant="alice", contact="a@e.com")
     assert inv["invoice_id"] in letter and f"{inv['quote']['amount_usd']}" in letter
     assert "已清算" in letter and "说明来源" in letter
-    assert "30" in letter
+    # 断言真实语义（纠错期截止日 + 窗口表述），而非靠时间戳巧合含 "30"
+    assert inv["respond_by"] in letter and "纠错窗口" in letter
     # 威胁措辞硬闸：即使外部试图注入也拦
     with pytest.raises(ValueError):
         collect._assert_no_threat("不给钱就曝光")
