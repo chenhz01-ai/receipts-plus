@@ -107,6 +107,78 @@ L3 清算     透明报价 → 许可协商函（30 天纠错窗口）→ 升级
 
 **诚实边界**：命中 canary 只证明「输出命中」，不等于「权重训练用了全文」；这不是 zk-SNARK，也不构成法律意见，正式主张前请执业律师复核。详见 `docs/LEGAL_BOUNDARIES.md` 与 `docs/90DAY_PLAYBOOK.md`。
 
+---
+
+## 第三幕：Program Provenance —— 给精密程序留可复算的痕迹
+
+> 文本 canary 能被改写抹掉，程序却会留下结构。把「我跑过这段代码」从口头主张升级为**可离线复算的执行回执**。
+
+从文本痕迹升维到程序执行痕迹（`provenance/1.1`）：
+
+```
+enroll(name, source)  逐函数抽 AST 骨架叶 → 写进增量 MMR → 承诺 program_root
+attest(ctx)           运行期产出 UNLICENSED_RUN 凭证（HMAC + 协议字段 + root）
+verify(receipt, secret, expected_root)  验 HMAC/协议/字段/跨程序 root 锚定
+match(source)         精确 shingle Jaccard 判决；短骨架 TOO_SHORT、近分 AMBIGUOUS
+```
+
+| 文件 | 作用 |
+|---|---|
+| `provenance.py` | `BuildRegistry` / `Probe` / 函数级 AST 骨架承诺 + 精确判决内核 |
+| `provenance_demo.py` | 洗白对抗演示（抠单函数、改变量名、重排）→ `provenance_demo_result.json` |
+| `rebuttal.py` | 一条命令现场算出反驳证据包 → `rebuttal_result.json`（负样本/最坏反例/动态审计/绕过矩阵/pytest 现场输出 + 源码 sha256） |
+
+实测（`python rebuttal.py`，全部现场计算，无自述）：
+
+```
+函数级负样本 166 对     0 误报（文件级 0.2812 → 函数级更低；v1.1 改精确 Jaccard + MIN_SHINGLES=40）
+动态审计                 0 个文件/网络/子进程/exec 事件（sysconfig.get_platform 无只读查询副作用）
+绕过矩阵 A时钟/B无密钥/C源码变/D跨程序   可防全拒；完全控环境读密钥自签不可防（如实披露）
+旧内核回归               42 passed，向后兼容
+```
+
+**自我证伪链**：v1.0 用函数级 MinHash 在 29 shingle 上误报 0.6094 → 实测推翻 → v1.1 换精确 Jaccard + `MIN_SHINGLES=40`，误报归零。这就是「较真」不是「自述」。
+
+**诚实边界**：`UNLICENSED_RUN` 证明「该程序结构匹配」，不等于「训练用了全文」；完全控环境（读内存/密钥/code）下纯软件无法防自签——信任根必须外置，见第四幕。
+
+---
+
+## 第四幕：External Trust Anchor —— 信任根出操作系统 + 故障域独立性
+
+> 对手若能读光你这台机器的内存、密钥、时钟，纯软件里的「证明」锚在哪？答案：把不可伪造的锚挪到被控环境之外，并让「可发现性/可复算性」不依赖任何单一诚实主体。
+
+两条正交轴：**零侵入降解实测**（信任根位置）与**故障域独立性**（共因排除）（`anchor/1` + `fault-domain/1`）：
+
+| 文件 | 作用 |
+|---|---|
+| `anchor.py` | 零侵入 4 条原子承诺（`no_open`/`no_socket`/`no_subprocess_exec`/`no_pii`）+ 可重入 `capture_audit` + `HashChain` 时间单向性 + `AnchorL0/L1/L2` + `SimulatedTpmProvider` |
+| `anchor_rebuttal.py` | 零侵入降解 + 「公平 AI 买通」实验 → `anchor_rebuttal_result.json` |
+| `fault_domain.py` | 名义 N vs 有效独立故障域 + `MIN_INDEPENDENCE=2` + 对比排除共因 + 采样需求 → `fault_domain_rebuttal_result.json` |
+| `fault_domain_rebuttal.py` | 共因买通消融 + 时间源/云/CA/辖区对比排除实证 |
+
+实测（可复跑）：
+
+```
+零侵入降解   L0 4/4、L1_attest(离线生成) 4/4 → L1_submit / L2 3/4
+             唯一让渡 no_open；定理：信任根在 OS 外 ⇒ 必经 syscall ⇒ audit ≥ 1 事件（定义互斥，非缺陷）
+公平 AI 买通 把 AI 当信任根 → 被买通则伪造不可证伪；降格为被同一地基约束的可核对节点 → B1..B3 全 REFUTED
+             信服众人靠「多方独立镜像 + 时间单向性 + 公开可复算」，不靠 AI 诚实
+故障域门槛   ≥2 且不共享故障域，独立性才生效；名义 N=5 照算，并列「有效独立数」一本账
+对比排除     共享云/CA/辖区/运营方任一 → 有效独立数与击溃成本从 5 坍到 1；全独立保 5
+采样公式     M=ceil(ln(alpha)/ln(p))，且只对有效独立域有效；共因买通 3/5，剩 2 诚实链仍证伪
+旧内核回归   54 passed，向后兼容
+```
+
+**诚实边界**：`SimulatedTpmProvider` 是最小 OS 触达代理（非真硬件隔离）；镜像为单进程模拟（不证物理/运营独立性）；信任不会消失，只会转移（L1→日志方、L2→芯片厂商），故须多方独立镜像摊薄。
+
+---
+
+## 其他模块
+
+| 文件 | 作用 |
+|---|---|
+| `store_sqlite.py` | 可选 SQLite（WAL）原子后端，根治双文件非原子；默认仍走 JSONL，零破坏向后兼容 |
+
 ## License
 
 MIT —— 保持 OSI 认证，这正是与 MITNC 的关键差别。
