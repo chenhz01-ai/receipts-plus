@@ -173,6 +173,71 @@ match(source)         精确 shingle Jaccard 判决；短骨架 TOO_SHORT、近�
 
 ---
 
+## 第五幕：Hot Path —— 100× 不是换语言，而是重设边界
+
+> 实测先于假设：`cProfile` 证伪了「SHA-256 / Rust 是瓶颈」的直觉，真正的开销在逐条 `str.find` 的重复归一化。提速来自算法边界重设，而非堆语言或堆硬件。
+
+`hotpath.py` 接入 `receipt_claim.py` 的 `build_bundle` / `verify_bundle`（异常自动回退逐条路径，零功能破坏）：
+
+```
+不变量提到循环外   _norm(output) 预归一化一次，二元组集合 bg 只建一次
+二元组排除引理     若 part 在 no 中出现且 |part|>=2，则 part 的相邻二元组必在 bg 中；
+                   逆否可严格等价跳过 str.find（无漏判，逐字典 3000/3000 等价）
+可选 Rust AVX2     cdylib + C ABI + ctypes，小端 u64 打包 + _mm256_xor_si256 + shuffle_epi8
+                   仅作可选汉明加速；默认纯 Python 0 依赖
+```
+
+| 文件 | 作用 |
+|---|---|
+| `hotpath.py` | `find_canary_batch` 批量热核 + 可选 Rust AVX2 汉明桥接 |
+| `tests/test_hotpath.py` | 7 项热核回归（随机等价/边界/引理可靠性/幂等/篡改不放松/性能上界/Rust 一致性） |
+
+实测（N=3000、104KB 输出，可复跑）：
+
+```
+逐条基线 21173.5ms  →  热核 99.9ms  =  248.1×，逐字典等价 3000/3000，0 漏判
+语言选型实证   Python 底层 SHA-256 已走 OpenSSL C / SHA-NI：
+              同路径 Rust 单函数 8.9×、AVX2 汉明 33.1×、逐条 MMR FFI 2.0×
+              算法重设 248.1×  ⇒  默认纯 Python 0 依赖，Rust 仅可选 AVX2 汉明
+全量回归       61 passed（原 54 + 本幕 7 项）
+```
+
+**诚实边界**：248.1× 依赖 N=3000、104KB 输出这一实测语料；换语料/规模须重测排除率 p，不宣称任意输入恒为 248×。`receipts_core.dll` 为 Windows 预编译可选内核，缺失时自动走纯 Python 回退。
+
+---
+
+## 第六幕：Verification Hub —— 从工具到「可验证回执」核对平台
+
+> 三级路线：**工具 → 核对平台 → 开放生态**。本工具最不可替代的不是「能算哈希」，而是**把软肋（会被清洗 / 会被控环境绕过 / 信任根会被共因买通）反转为谁都能离线复算的证据**——这是竞品矩阵里 ahead 的那个点。
+
+第 1 级 CLI 是「发布方自己算给自己看」；第 2 级核对平台把发布方收敛成**只交出一份公开回执**，任何第三方零信任离线复算：
+
+```
+publish(...)         → 一份只含公开字段 + 自检锚的 RCPT 公开回执（无密钥/无私有状态）
+recompute(bundle)    → 零信任重算：输出哈希 / MMR 包含证明 / canary 命中 / 清洗软肋 / 故障域独立性
+human_card(result)   → 费曼层人话核对卡，把众人验证门槛压到「一份 JSON + 一条命令」
+python verify_hub.py --recompute <回执.json>   # 干净退出 0，篡改退出 2
+```
+
+| 文件 | 作用 |
+|---|---|
+| `verify_hub.py` | 核对平台内核：`publish` / `recompute` / `human_card` / `self_use_demo` + 开放生态适配器契约（`CONTRACT_ONLY`） |
+| `tests/test_verify_hub.py` | 零信任不变量 I1–I4 + 2 个真实修过的 bug（`human_card` 漏传 `all_ok`、CLI `argv>=4` 沉默失败）回归 |
+| `verify_hub_sample.rcpt.json` | 正明自用产出的公开回执样例（可拿去离线复算） |
+
+实测（`python verify_hub.py` + `--recompute`，可复跑）：
+
+```
+干净回执   OFFLINE_VERIFIED，软肋1复算 STRIPPED（抹零宽动作→证据），6/6 复算项全过
+篡改任一   publisher / registry_size / output_text / registry_root → REJECTED（退出码 2）
+零信任     recompute 只吃公开 dict，不读密钥/状态文件/原程序，不采信发布方 verdict
+全量回归   69 passed（61 + 本幕 8 项）
+```
+
+**诚实边界**：`ECOSYSTEM_ADAPTERS`（C2PA/SCITT/in-toto）为 `CONTRACT_ONLY` 设计契约，非已接入；真实闭源模型探测仍 `NOT_PROBED`；第 3 级开放生态无用户/网络效应/切换成本实测，不宣称壁垒。详见 `verify_hub_demo_result.json`。
+
+---
+
 ## 其他模块
 
 | 文件 | 作用 |

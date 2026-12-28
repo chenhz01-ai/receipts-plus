@@ -34,7 +34,6 @@ import secrets
 import sys
 import sysconfig
 import time
-from collections import Counter
 
 PROTOCOL = "RCPT-PROV/1.1"
 _SHINGLE_N = 5
@@ -143,10 +142,6 @@ def skeleton_signature(source: str, k: int = _MINHASH_K) -> list[int]:
     return sig
 
 
-def _hamming(a: list[int], b: list[int]) -> int:
-    return sum((x ^ y).bit_count() for x, y in zip(a, b))
-
-
 def signature_jaccard(a: list[int], b: list[int]) -> float:
     """MinHash 无偏估计结构 Jaccard 相似度（1.0=骨架一致，0.0=无关）。"""
     return sum(1 for x, y in zip(a, b) if x == y) / max(len(a), 1)
@@ -155,13 +150,6 @@ def signature_jaccard(a: list[int], b: list[int]) -> float:
 def exact_jaccard(a: set[str], b: set[str]) -> float:
     """精确结构 shingle Jaccard；函数级集合仅几十~几百，无需 MinHash 近似。"""
     return len(a & b) / len(a | b) if (a or b) else 0.0
-
-
-def skeleton_match(source: str, enrolled_sig: list[int], threshold: float = 0.60) -> dict:
-    """兼容旧接口：MinHash 估计（仅作快速召回；正式判决见 BuildRegistry.match）。"""
-    sig = skeleton_signature(source, k=len(enrolled_sig))
-    sim = signature_jaccard(sig, enrolled_sig)
-    return {"similarity": round(sim, 4), "hit": sim >= threshold, "threshold": threshold}
 
 
 class BuildRegistry:

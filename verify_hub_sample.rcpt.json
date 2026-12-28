@@ -1,0 +1,68 @@
+{
+  "format": "RCPT-PUBLIC-ATTESTATION/1.0",
+  "protocol": "rcpt-hub/1.0",
+  "registry_root": "a0d0a74c347ff83925474b799b150e99c7989cc17aad6fe16102ef54e7709dcf",
+  "registry_size": 1,
+  "doc_id": "demo-doc-1",
+  "delivered_text": "# receipts-canary: MORTCHORVKN-ORVBROBRIXTG-ZHASAMORNU-29W7\n// internal research artifact\nfunction process_batch(items){ return items.map(x=>x*2); }\n​‌​​‌‌‌​​‌​​​​‌‌​​‌​‌‌​‌​​‌‌​‌​‌​‌​​​‌‌​​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​​​​​‌​​​‌​​​‌​​​​​‌​‌​​​​​‌​‌​​​​‌‌​‌​​​​‌‌‍",
+  "output_text": "# receipts-canary: MORTCHORVKN-ORVBROBRIXTG-ZHASAMORNU-29W7\n// internal research artifact\nfunction process_batch(items){ return items.map(x=>x*2); }\n",
+  "output_sha256": "c703d77e9cd93a25c2ab8658cd3e35fb65a71af954f7d4376aa6be0ff95d8810",
+  "disclosures": [
+    {
+      "record": {
+        "v": 1,
+        "doc": "demo-doc-1",
+        "canary": "MORTCHORVKN-ORVBROBRIXTG-ZHASAMORNU-29W7",
+        "owner": "chenhz01-ai",
+        "note": "self-use",
+        "ts": "2026-12-28T04:41:55+00:00"
+      },
+      "proof": {
+        "size": 1,
+        "index": 0,
+        "height": 0,
+        "siblings": [],
+        "peaks": [
+          {
+            "height": 0,
+            "hash": "7ab96b80d63857e63f81d6e6bf21cf1f91a80a1f173a22ffa1bca466bcfbbd5d"
+          }
+        ],
+        "root": "a0d0a74c347ff83925474b799b150e99c7989cc17aad6fe16102ef54e7709dcf"
+      }
+    }
+  ],
+  "mirror_specs": [
+    {
+      "name": "m1",
+      "domains": {
+        "cloud": "cloud-A",
+        "ca": "ca-A",
+        "juris": "juris-A"
+      }
+    },
+    {
+      "name": "m2",
+      "domains": {
+        "cloud": "cloud-B",
+        "ca": "ca-B",
+        "juris": "juris-B"
+      }
+    },
+    {
+      "name": "m3",
+      "domains": {
+        "cloud": "cloud-C",
+        "ca": "ca-C",
+        "juris": "juris-C"
+      }
+    }
+  ],
+  "bought_domains": [
+    "cloud:cloud-A"
+  ],
+  "issued_at": "2026-12-28T04:41:55.715978+00:00",
+  "publisher": "chenhz01-ai",
+  "scope": "offline-attestation",
+  "receipt_sha256": "451440e93ebb348c01d8d22f521e0d18362c4f4e908d13dd6a6675f6d43df51b"
+}

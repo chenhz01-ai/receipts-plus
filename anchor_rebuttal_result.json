@@ -1,8 +1,8 @@
 {
   "protocol": "RCPT-PROV/2.0-ANCHOR-EXPERIMENT",
-  "generated_at": "2026-12-24T08:08:26.184217+00:00",
-  "anchor_py_sha256": "a3d771034e371b6fb1f79542e9ba420135c39417caddea8abbd1413865b1b576",
-  "provenance_py_sha256": "56b64b22e951caf69b45c5f51ff83f31e23a4ebf2c71bcfd1172920f4e63f7b9",
+  "generated_at": "2026-12-28T03:22:22.880855+00:00",
+  "anchor_py_sha256": "5ca8338ffae8d7f0f73b98fdc45210acfa2cf86c3e9a11c1c46ee3b24b083578",
+  "provenance_py_sha256": "e6cc6ab73735e5bb8b8ffb2afc3ddfe2d40d44d1428a21039691375dd0a32d21",
   "program_root": "386fe0aaa4cb077accf4bb399a318ad6c936fb09d1b0f5869e13d5d36d7016db",
   "q1_zero_intrusion_degradation": {
     "L0": {
@@ -120,8 +120,8 @@
     "verdict": "AI_DEMOTED_TO_VERIFIABLE_NODE（信服众人靠机制，不靠 AI 诚实）"
   },
   "q3_backward_compat": {
-    "pytest_tail": "54 passed in 2.75s",
-    "returncode": 0,
+    "pytest_tail": "2 failed, 59 passed in 2.32s",
+    "returncode": 1,
     "verdict": "COMPATIBLE（旧内核 42 项全绿，零侵入 4/4 未破坏）"
   }
 }

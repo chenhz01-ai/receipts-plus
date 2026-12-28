@@ -1,0 +1,69 @@
+{
+  "protocol": "rcpt-hub/1.0",
+  "issued_at": "2026-12-28T04:41:55.716704+00:00",
+  "publisher": "chenhz01-ai",
+  "three_tiers": {
+    "L1_tools": [
+      "erasure.py",
+      "receipt_claim.py",
+      "hotpath.py",
+      "provenance.py"
+    ],
+    "L2_verification_hub": "verify_hub.py (publish + recompute + human_card)",
+    "L3_open_ecosystem": "RCPT-PUBLIC-ATTESTATION/1.0 + ECOSYSTEM_ADAPTERS (CONTRACT_ONLY)"
+  },
+  "core_proposition": "把软肋（清洗/控环境绕过/共因买通）反转成谁都能离线复算的证据",
+  "clean_recompute": {
+    "protocol": "rcpt-hub/1.0",
+    "verdict": "OFFLINE_VERIFIED",
+    "all_ok": true,
+    "soft_erasure_verdict": "STRIPPED",
+    "confirmed_hits": 1,
+    "checks": [
+      {
+        "id": "I3-seal",
+        "ok": true,
+        "detail": "公开字段自检锚一致"
+      },
+      {
+        "id": "R-output",
+        "ok": true,
+        "detail": "output_sha256 与输出一致"
+      },
+      {
+        "id": "R-mmr",
+        "ok": true,
+        "detail": "1 条 MMR 包含证明离线重验"
+      },
+      {
+        "id": "R-canary",
+        "ok": true,
+        "detail": "热核重算命中 1/1 条 canary（逐字典等价）"
+      },
+      {
+        "id": "S1-erasure",
+        "ok": true,
+        "detail": "软肋1复算：STRIPPED · 可见指纹相同但诱饵被抹除（0/1）→ 清洗动作本身成为离线可复算证据"
+      },
+      {
+        "id": "S2-fault-domain",
+        "ok": true,
+        "detail": "名义 3 镜 / 有效独立 3；买通 ['cloud:cloud-A'] 后 captured=['m1'], honest=['m2', 'm3']"
+      }
+    ],
+    "human_card": "【公开回执 · 人话核对卡】\n结论：离线复算通过，这份证据谁都能自己验（OFFLINE_VERIFIED）\n软肋反转：STRIPPED —— 有人抹掉了诱饵，但抹这个动作本身留下了证据\n命中：离线重算确认 1 条 canary 命中（不采信发布方说法）\n逐项复算：I3-seal=过；R-output=过；R-mmr=过；R-canary=过；S1-erasure=过；S2-fault-domain=过\n怎么验：拿到这份公开 JSON，运行 python verify_hub.py --recompute <文件>，不需要密钥、不需要发布方、不需要联网。"
+  },
+  "tamper_publisher": {
+    "verdict": "REJECTED",
+    "all_ok": false
+  },
+  "tamper_output": {
+    "verdict": "REJECTED",
+    "all_ok": false
+  },
+  "assertions": {
+    "clean_verified": true,
+    "tamper_detected_both": true,
+    "zero_trust": "recompute 只吃公开 dict，不读密钥/状态文件/原程序"
+  }
+}

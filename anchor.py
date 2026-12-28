@@ -25,7 +25,6 @@ import hmac
 import os
 import secrets
 import sys
-from collections import OrderedDict
 
 PROTOCOL = "RCPT-PROV/2.0-ANCHOR-EXPERIMENT"
 

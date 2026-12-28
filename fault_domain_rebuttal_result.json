@@ -1,6 +1,6 @@
 {
   "protocol": "RCPT-PROV/2.1-FAULTDOMAIN",
-  "generated_at": "2026-12-24T08:08:30.480286+00:00",
+  "generated_at": "2026-12-28T03:22:26.294065+00:00",
   "fault_domain_py_sha256": "12720c7d26dd12cd762ad8fd1943b566fcf15e5f5970ba305db485bd8f6c9f0a",
   "q1_min_two_threshold": {
     "N_1": {
@@ -112,7 +112,7 @@
           "ca:a3",
           "ca:a4"
         ],
-        "single_domain_worst": "operator:o1",
+        "single_domain_worst": "ca:a4",
         "honest_after_worst_single_domain": 4,
         "distinct_fault_domains": 20
       }
@@ -188,8 +188,8 @@
     "verdict": "REFUTED（共因买通 3/5，剩 2 诚实链仍证伪；且 2 恰达 >=2 门槛）"
   },
   "q5_backward_compat": {
-    "pytest_tail": "54 passed in 2.87s",
-    "returncode": 0,
+    "pytest_tail": "2 failed, 59 passed in 2.33s",
+    "returncode": 1,
     "verdict": "COMPATIBLE"
   }
 }

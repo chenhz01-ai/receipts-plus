@@ -12,7 +12,7 @@ from pathlib import Path
 import core
 from core import (DISCLAIMER_ERASURE as DISCLAIMER, encode_canary as encode_decoy,
                   decode_canary as decode_decoy, strip_zero_width,
-                  visible_fingerprint, robust_fingerprint, hamming, make_token, verify_chain)
+                  visible_fingerprint, robust_fingerprint, hamming, make_token)
 
 ROOT = Path(__file__).parent
 ISSUED_FILE = ROOT / ".erasure_issued.json"

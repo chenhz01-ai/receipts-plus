@@ -1,12 +1,12 @@
 {
   "protocol": "RCPT-PROV/1.1",
-  "generated_at": "2026-12-24T08:08:22.714982+00:00",
-  "provenance_py_sha256": "56b64b22e951caf69b45c5f51ff83f31e23a4ebf2c71bcfd1172920f4e63f7b9",
+  "generated_at": "2026-12-28T03:22:19.283649+00:00",
+  "provenance_py_sha256": "e6cc6ab73735e5bb8b8ffb2afc3ddfe2d40d44d1428a21039691375dd0a32d21",
   "q1_function_level_negative": {
     "question": "函数级粒度下降是否引入新误报",
     "enrolled_functions": 2,
-    "negative_functions": 113,
-    "exact_jaccard_pairs": 226,
+    "negative_functions": 115,
+    "exact_jaccard_pairs": 230,
     "max_similarity": 0.1353,
     "max_pair": "fault_domain.py:sampling_table vs kernel.stabilize",
     "false_positives_at_0_60": 0,
@@ -56,8 +56,8 @@
   },
   "q3_tests_raw": {
     "question": "38 项测试是否真实、新增覆盖什么",
-    "pytest_tail": "54 passed in 2.10s",
-    "returncode": 0,
+    "pytest_tail": "2 failed, 59 passed in 2.32s",
+    "returncode": 1,
     "new_provenance_tests": [
       "test_skeleton_resists_all_laundering_while_file_sha_fails",
       "test_steal_single_core_function_matches",

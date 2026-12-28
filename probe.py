@@ -12,7 +12,6 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
-from datetime import datetime, timezone
 
 from receipt_claim import _utcnow, find_canary
 
