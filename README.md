@@ -1,4 +1,4 @@
-# receipts-plus
+# receipts
 
 > Stars are free. Receipts aren't. — 星是免费的，实锤不是。
 
